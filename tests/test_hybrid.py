@@ -96,7 +96,7 @@ def test_hybrid_get_chunk_uses_lexical_source_of_truth() -> None:
 
 
 def test_hybrid_abstains_below_threshold_unless_source_is_explicit() -> None:
-    result = _result("a").model_copy(update={"score": 0.785})
+    result = _result("a").model_copy(update={"score": 0.695})
     provider = HybridSearchProvider(FakeProvider((result,)), FakeProvider((result,)))
 
     assert not provider.search("unsupported")
@@ -104,7 +104,7 @@ def test_hybrid_abstains_below_threshold_unless_source_is_explicit() -> None:
 
 
 def test_hybrid_returns_results_above_the_reviewed_threshold() -> None:
-    result = _result("a").model_copy(update={"score": 0.795})
+    result = _result("a").model_copy(update={"score": 0.705})
     provider = HybridSearchProvider(FakeProvider((result,)), FakeProvider((result,)))
 
     assert provider.search("covered")
@@ -112,7 +112,7 @@ def test_hybrid_returns_results_above_the_reviewed_threshold() -> None:
 
 def test_hybrid_accepts_explicit_dialect_with_lexical_evidence() -> None:
     result = _result("a").model_copy(
-        update={"score": 0.75, "source_id": "openmp-6.0.1-fortran-examples"}
+        update={"score": 0.65, "source_id": "openmp-6.0.1-fortran-examples"}
     )
     provider = HybridSearchProvider(FakeProvider((result,)), FakeProvider((result,)))
 
